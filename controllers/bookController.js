@@ -38,7 +38,7 @@ export const editBook = async (req, res) =>{
     }catch(e){
         console.log(e);
         res.status(500).json({
-            error: "Internal Service Error"
+            error: `${e.message || "Internal Server Error"}`
         });
     }
 }
@@ -48,7 +48,7 @@ export const deleteBook = async (req, res) =>{
     const {id} = req.params;
 
     try{
-        const deleteBook = await bookService.deleteBook(paraInt(id));
+        const deleteBook = await bookService.deleteBook(parseInt(id));
         res.status(200).json({
             success: true,
             message: deleteBook
@@ -56,7 +56,7 @@ export const deleteBook = async (req, res) =>{
     }catch(e){
         console.log(e);
         res.status(500).json({
-            error: "Internal Service Error"
+            error: `${e.message || "Internal Server Error"}`
         });
     }
 }

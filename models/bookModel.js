@@ -7,8 +7,15 @@ export const fetch = async () => {
 };
 
 export const findBookByNameAndAuthor = async (name, author) =>{
-    const [rows] = await pool.query("Select * FROM book WHERE name = ? AND author = ?"
+    const [rows] = await pool.query("SELECT * FROM book WHERE name = ? AND author = ?",
         [name, author]
+    );
+    return rows;
+}
+
+export const findBookById = async (id) =>{
+    const [rows] = await pool.query("SELECT * FROM book WHERE id = ?",
+        [id]
     );
     return rows;
 }
@@ -26,7 +33,7 @@ export const insert = async (book) => {
 //update
 export const update = async (book) =>{
     const [result] = await pool.query (
-        "UPDATE book SET name= ?, author= ?, WHERE id= ?",
+        "UPDATE book SET name = ?, author = ? WHERE id = ?",
         [book.name, book.author, book.id]
     );
     return result.affectedRows;
@@ -35,7 +42,7 @@ export const update = async (book) =>{
 //delete
 export const remove = async (id) =>{
     const [result] = await pool.query (
-        "DELETE FROM book WHERE id= ?", [id]
+        "DELETE FROM book WHERE id = ?", [id]
     );
     return result.affectedRows
 }
