@@ -22,13 +22,13 @@ const doesBookExist = async(book) =>{
 
 export const createBook = async(book) =>{
     if(!book.name || !book.author){
-        throw new Error('Name and Author is Required!');
+        throw new Error('Name and Author is Required!', 400);
     }
 
     const existing = await doesBookExist(book);
 
     if(existing){
-        throw new Error('Book already exists!');
+        throw new Error('Book already exists!, 400');
     }
 
     const bookId = await bookModel.insert(book);
@@ -38,13 +38,13 @@ export const createBook = async(book) =>{
 //update
 export const updateBook = async (book) =>{
     if(!book.name || !book.author){
-        throw new Error('Name and Author is Required!');
+        throw new Error('Name and Author is Required!, 400');
     }
 
     const existing = await doesBookExist(book);
 
     if(!existing){
-        throw new Error('Book does not exist!');
+        throw new Error('Book does not exist!, 400');
     }
 
     const updatedBook = await bookModel.update(book);
