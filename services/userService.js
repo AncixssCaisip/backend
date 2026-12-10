@@ -1,6 +1,7 @@
 import * as userModel from '../models/userModel.js';
 import validationError from '../utils/validationError.js';
 import  validator from "validator";
+import bcrypt from 'bcrypt';
 
 const doesUserExist = async (email) =>{
     const existing = await userModel.finduserByEmail(email);
@@ -30,6 +31,17 @@ export const createAccount = async (user) => {
     if(existing){
         throw new validationError('An account with that email already exists.', 400);
     }
+
+    const salt = bcrypt.genSaltSync(10);
+    const hashedPassword = bcrypt.hashSync(user.password, salt);
+
+    const result = await userModel.insert(user.name, user.email, hashedPassword);
+
+    if(!result || result <= 0){
+        throw new Error('Unable to create an account. Please try again later.');
+    }
+
+    return 'Account created successfully.';
 }
 
 export const login = async () => {

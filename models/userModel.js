@@ -1,9 +1,9 @@
 import pool from "../config/db.js";
 
-export const insert = async(user) =>{
+export const insert = async(name, email, password) =>{
     const [result] = await pool.query(
         "INSERT INTO user(name, author) VALUES (?, ?, ?)",
-        [user.name, user.email, user.password]
+        [name, email, password]
     );
 
     return result.insertId;
