@@ -7,10 +7,10 @@ const doesUserExist = async (email) =>{
     const existing = await userModel.finduserByEmail(email);
 
     if(existing.length > 0){
-        return true;
+        return {result: true, user: existing[0]};
     }
 
-    return false;
+    return {result: false, user: undefined};
 }
 
 export const createAccount = async (user) => {
@@ -28,7 +28,7 @@ export const createAccount = async (user) => {
 
     const existing = await doesUserExist(user.email);
 
-    if(existing){
+    if(existing.result){
         throw new validationError('An account with that email already exists.', 400);
     }
 
@@ -44,6 +44,22 @@ export const createAccount = async (user) => {
     return 'Account created successfully.';
 }
 
-export const login = async () => {
+export const login = async (user) => {
+    if(!user.email || !user.password){
+        throw new validationError('Email and password is Required!', 400);
+    }
 
+    const existing = await doesUserExist(user.email);
+
+    if(!existing.result){
+        throw new validationError('An account with that email does not exists.', 400);
+    }
+
+    const isCorrectPassword = await bcrypt.compare(user.password, existing.user.password);
+
+    if(!isCorrectPassword){
+        throw new Error('Incorrect password.');
+    }
+
+    return 'Login successful.';
 }
