@@ -14,7 +14,7 @@ const doesUserExist = async (email) =>{
 }
 
 export const createAccount = async (user) => {
-     if(!user.name || !user.email || user.password){
+     if(!user.name || !user.email || !user.password){
         throw new validationError('Name, email and password is Required!', 400);
     }
 
